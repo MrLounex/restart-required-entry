@@ -25,6 +25,7 @@ def emit() -> None:
         with open(os.path.join(folder, "entry.txt"), "w", encoding="utf-8") as fh:
             fh.write(LINE + "\n")
     except OSError:
+        # No writable output folder: stdout still carries the line.
         pass  # the printed line below is the fallback channel
     print(LINE)
 
